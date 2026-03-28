@@ -1,0 +1,36 @@
+<script>
+    function validateExpenseForm() {
+        let title = document.forms["expenseForm"]["title"].value.trim();
+        let amount = document.forms["expenseForm"]["amount"].value.trim();
+        let category = document.forms["expenseForm"]["category"].value;
+        let expenseDate = document.forms["expenseForm"]["expenseDate"].value;
+        let today = new Date().toISOString().split("T")[0];
+
+        if (title.length < 3) {
+            alert("Expense title must contain at least 3 characters.");
+            return false;
+        }
+
+        if (amount === "" || isNaN(amount) || parseFloat(amount) <= 0) {
+            alert("Please enter a valid amount greater than 0.");
+            return false;
+        }
+
+        if (category === "") {
+            alert("Please select a category.");
+            return false;
+        }
+
+        if (expenseDate === "") {
+            alert("Please select expense date.");
+            return false;
+        }
+
+        if (expenseDate > today) {
+            alert("Expense date cannot be in the future.");
+            return false;
+        }
+
+        return true;
+    }
+</script>

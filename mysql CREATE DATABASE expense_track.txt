@@ -1,0 +1,351 @@
+mysql> CREATE DATABASE expense_tracker;
+Query OK, 1 row affected (0.03 sec)
+
+mysql> USE expense_tracker;
+Database changed
+mysql> CREATE TABLE users (
+    ->     id INT PRIMARY KEY AUTO_INCREMENT,
+    ->     full_name VARCHAR(100) NOT NULL,
+    ->     email VARCHAR(100) NOT NULL UNIQUE,
+    ->     password VARCHAR(100) NOT NULL
+    -> );
+Query OK, 0 rows affected (0.08 sec)
+
+mysql> CREATE TABLE expenses (
+    ->     id INT PRIMARY KEY AUTO_INCREMENT,
+    ->     user_id INT NOT NULL,
+    ->     title VARCHAR(100) NOT NULL,
+    ->     amount DECIMAL(10,2) NOT NULL,
+    ->     category VARCHAR(50) NOT NULL,
+    ->     expense_date DATE NOT NULL,
+    ->     description VARCHAR(255),
+    ->     FOREIGN KEY (user_id) REFERENCES users(id)
+    -> );
+Query OK, 0 rows affected (0.07 sec)
+
+mysql> USE expense_tracker;
+Database changed
+mysql> CREATE TABLE categories (
+    ->     category_id INT PRIMARY KEY AUTO_INCREMENT,
+    ->     category_name VARCHAR(50) NOT NULL,
+    ->     description VARCHAR(255)
+    -> );
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> CREATE TABLE expenses (
+    ->     expense_id INT PRIMARY KEY AUTO_INCREMENT,
+    ->     user_id INT NOT NULL,
+    ->     category_id INT NOT NULL,
+    ->     title VARCHAR(100) NOT NULL,
+    ->     amount DECIMAL(10,2) NOT NULL,
+    ->     expense_date DATE NOT NULL,
+    ->     description VARCHAR(255),
+    ->     FOREIGN KEY (user_id) REFERENCES users(user_id),
+    ->     FOREIGN KEY (category_id) REFERENCES categories(category_id)
+    -> );
+ERROR 1050 (42S01): Table 'expenses' already exists
+mysql> CREATE TABLE expenses (
+    ->     expense_id INT PRIMARY KEY AUTO_INCREMENT,
+    ->     user_id INT NOT NULL,
+    ->     category_id INT NOT NULL,
+    ->     title VARCHAR(100) NOT NULL,
+    ->     amount DECIMAL(10,2) NOT NULL,
+    ->     expense_date DATE NOT NULL,
+    ->     description VARCHAR(255),
+    ->     FOREIGN KEY (user_id) REFERENCES users(user_id),
+    ->     FOREIGN KEY (category_id) REFERENCES categories(category_id)
+    -> );
+ERROR 1050 (42S01): Table 'expenses' already exists
+mysql> DESCRIBE expenses;
++--------------+---------------+------+-----+---------+----------------+
+| Field        | Type          | Null | Key | Default | Extra          |
++--------------+---------------+------+-----+---------+----------------+
+| id           | int           | NO   | PRI | NULL    | auto_increment |
+| user_id      | int           | NO   | MUL | NULL    |                |
+| title        | varchar(100)  | NO   |     | NULL    |                |
+| amount       | decimal(10,2) | NO   |     | NULL    |                |
+| category     | varchar(50)   | NO   |     | NULL    |                |
+| expense_date | date          | NO   |     | NULL    |                |
+| description  | varchar(255)  | YES  |     | NULL    |                |
++--------------+---------------+------+-----+---------+----------------+
+7 rows in set (0.02 sec)
+
+mysql> CREATE TABLE budgets (
+    ->     budget_id INT PRIMARY KEY AUTO_INCREMENT,
+    ->     user_id INT NOT NULL,
+    ->     budget_amount DECIMAL(10,2) NOT NULL,
+    ->     month VARCHAR(20) NOT NULL,
+    ->     year INT NOT NULL,
+    ->     FOREIGN KEY (user_id) REFERENCES users(user_id)
+    -> );
+ERROR 3734 (HY000): Failed to add the foreign key constraint. Missing column 'user_id' for constraint 'budgets_ibfk_1' in the referenced table 'users'
+mysql> INSERT INTO categories (category_name, description) VALUES
+    -> ('Food', 'Expenses for meals and snacks'),
+    -> ('Travel', 'Bus, train, fuel and transport expenses'),
+    -> ('Shopping', 'Clothes, accessories and other shopping expenses'),
+    -> ('Bills', 'Electricity, water, internet and other bills'),
+    -> ('Health', 'Medicine and medical expenses'),
+    -> ('Entertainment', 'Movies, games and leisure activities');
+Query OK, 6 rows affected (0.02 sec)
+Records: 6  Duplicates: 0  Warnings: 0
+
+mysql> Web Based- Expense Management System for personal finance Tracking”
+    ->
+    -> Domain :Banking and Financial Services
+    ->
+    -> SESSION 3: SQL Operations and JavaScript Validation
+    ->
+    -> Objective:
+    -> Implement SQL operations for expense management and use client-side validation.
+    ->
+    -> Tasks:
+    -> - Write CRUD operations for expense records.
+    -> - Add JavaScript validation for amount, date, and category fields.
+    ->
+    -> Learning Targets:
+    -> - Understand data manipulation using SQL.
+    -> - Apply validation to ensure accurate and complete data entry.
+    ->
+    -> Session Output:
+    -> - Working SQL queries and validated HTML forms.
+    -> \
+    -> /
+    -> END;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'Web Based- Expense Management System for personal finance Tracking?
+
+Domain :Ban' at line 1
+mysql> INSERT INTO expenses (user_id, title, amount, category, expense_date, description)
+    -> VALUES (1, 'Lunch', 120.50, 'Food', '2026-03-11', 'Lunch at canteen');
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`expense_tracker`.`expenses`, CONSTRAINT `expenses_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`))
+mysql> SELECT * FROM users;
+Empty set (0.01 sec)
+
+mysql> INSERT INTO users (full_name, email, password)
+    -> VALUES ('Test User', 'test@gmail.com', '12345');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> SELECT * FROM users;
++----+-----------+----------------+----------+
+| id | full_name | email          | password |
++----+-----------+----------------+----------+
+|  1 | Test User | test@gmail.com | 12345    |
++----+-----------+----------------+----------+
+1 row in set (0.00 sec)
+
+mysql> INSERT INTO expenses (user_id, title, amount, category, expense_date, description)
+    -> VALUES (1, 'Lunch', 120.50, 'Food', '2026-03-11', 'Lunch at canteen');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO expenses (user_id, title, amount, category, expense_date, description)
+    -> VALUES (3, 'Bus Fare', 30.00, 'Travel', '2026-03-11', 'College travel');
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`expense_tracker`.`expenses`, CONSTRAINT `expenses_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`))
+mysql> SELECT * FROM users;
++----+-----------+----------------+----------+
+| id | full_name | email          | password |
++----+-----------+----------------+----------+
+|  1 | Test User | test@gmail.com | 12345    |
++----+-----------+----------------+----------+
+1 row in set (0.00 sec)
+
+mysql> INSERT INTO expenses (user_id, title, amount, category, expense_date, description)
+    -> VALUES (3, 'Bus Fare', 30.00, 'Travel', '2026-03-11', 'College travel');
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`expense_tracker`.`expenses`, CONSTRAINT `expenses_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`))
+mysql> CREATE TABLE users (
+    ->     id INT PRIMARY KEY AUTO_INCREMENT,
+    ->     full_name VARCHAR(100),
+    ->     email VARCHAR(100),
+    ->     password VARCHAR(100)
+    -> );
+ERROR 1050 (42S01): Table 'users' already exists
+mysql> DELETE FROM expenses
+    -> WHERE expense_id = 1;
+ERROR 1054 (42S22): Unknown column 'expense_id' in 'where clause'
+mysql> CREATE TABLE expenses (
+    ->     id INT AUTO_INCREMENT PRIMARY KEY,
+    ->     user_id INT,
+    ->     title VARCHAR(100),
+    ->     amount DOUBLE,
+    ->     category VARCHAR(50),
+    ->     expense_date DATE,
+    ->     description VARCHAR(255)
+    -> );
+ERROR 1050 (42S01): Table 'expenses' already exists
+mysql> CREATE TABLE expenses (
+    ->     id INT AUTO_INCREMENT PRIMARY KEY,
+    ->     user_id INT,
+    ->     title VARCHAR(100),
+    ->     amount DOUBLE,
+    ->     category VARCHAR(50),
+    ->     expense_date DATE,
+    ->     description VARCHAR(255)
+    ->     user_id INT,
+    -> /
+    -> END;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'user_id INT,
+/
+END' at line 9
+mysql> CREATE DATABASE expense_tracker;
+ERROR 1007 (HY000): Can't create database 'expense_tracker'; database exists
+mysql>
+mysql> USE expense_tracker;
+Database changed
+mysql> CREATE TABLE users (
+    ->     id INT PRIMARY KEY AUTO_INCREMENT,
+    ->     full_name VARCHAR(100) NOT NULL,
+    ->     email VARCHAR(100) UNIQUE NOT NULL,
+    ->     password VARCHAR(100) NOT NULL
+    -> );
+ERROR 1050 (42S01): Table 'users' already exists
+mysql> CREATE TABLE users_rec (
+    ->     id INT PRIMARY KEY AUTO_INCREMENT,
+    ->     full_name VARCHAR(100) NOT NULL,
+    ->     email VARCHAR(100) UNIQUE NOT NULL,
+    ->     password VARCHAR(100) NOT NULL
+    -> );
+Query OK, 0 rows affected (0.08 sec)
+
+mysql> INSERT INTO users_)rec (full_name, email, password)
+    -> VALUES ('Test User', 'test@gmail.com', '12345');
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ')rec (full_name, email, password)
+VALUES ('Test User', 'test@gmail.com', '12345' at line 1
+mysql> INSERT INTO users_rec (full_name, email, password)
+    -> VALUES ('Test User', 'test@gmail.com', '12345');
+Query OK, 1 row affected (0.02 sec)
+
+mysql> CREATE TABLE categories (
+    ->     category_id INT PRIMARY KEY AUTO_INCREMENT,
+    ->     category_name VARCHAR(50) NOT NULL
+    -> );
+ERROR 1050 (42S01): Table 'categories' already exists
+mysql> CREATE TABLE categories_rec (
+    ->     category_id INT PRIMARY KEY AUTO_INCREMENT,
+    ->     category_name VARCHAR(50) NOT NULL
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> INSERT INTO categories_rec(category_name) VALUES
+    -> ('Food'),
+    -> ('Travel'),
+    -> ('Shopping'),
+    -> ('Bills'),
+    -> ('Health'),
+    -> ('Entertainment');
+Query OK, 6 rows affected (0.01 sec)
+Records: 6  Duplicates: 0  Warnings: 0
+
+mysql> CREATE TABLE expense_records (
+    ->     record_id INT PRIMARY KEY AUTO_INCREMENT,
+    ->     user_id INT,
+    ->     title VARCHAR(100),
+    ->     amount DECIMAL(10,2),
+    ->     category VARCHAR(50),
+    ->     expense_date DATE,
+    ->     description VARCHAR(255)
+    -> );
+Query OK, 0 rows affected (0.05 sec)
+
+mysql> INSERT INTO expense_records (user_id, title, amount, category_rec, expense_date, description)
+    -> VALUES (1, 'Lunch', 120.50, 'Food', '2026-03-11', 'Lunch at canteen');
+ERROR 1054 (42S22): Unknown column 'category_rec' in 'field list'
+mysql> INSERT INTO expense_records (user_id, title, amount, category_rec, expense_date, description)
+    -> INSERT INTO expense_records (user_id, title, amount, category, expense_date, description)
+    -> VALUES (1, 'Lunch', 120.50, 'Food', '2026-03-11', 'Lunch at canteen');
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'INSERT INTO expense_records (user_id, title, amount, category, expense_date, des' at line 2
+mysql> INSERT INTO expense_records (user_id, title, amount, category, expense_date, description)
+    -> VALUES (1, 'Lunch', 120.50, 'Food', '2026-03-11', 'Lunch at canteen');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> CREATE TABLE budgets (
+    ->     budget_id INT PRIMARY KEY AUTO_INCREMENT,
+    ->     user_id INT,
+    ->     budget_amount DECIMAL(10,2),
+    ->     month VARCHAR(20),
+    ->     year INT
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> INSERT INTO budgets (user_id, budget_amount, month, year)
+    -> VALUES (1, 5000, 'March', 2026);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> CREATE TABLE users (
+    ->     id INT PRIMARY KEY AUTO_INCREMENT,
+    ->     full_name VARCHAR(100) NOT NULL,
+    ->     email VARCHAR(100) UNIQUE NOT NULL,
+    ->     password VARCHAR(100) NOT NULL
+    -> );
+ERROR 1050 (42S01): Table 'users' already exists
+mysql> CREATE TABLE users (
+    ->     id INT PRIMARY KEY AUTO_INCREMENT,
+    ->     full_name VARCHAR(100) NOT NULL,
+    ->     email VARCHAR(100) UNIQUE NOT NULL,
+    ->     password VARCHAR(100) NOT NULL
+    -> );
+ERROR 1050 (42S01): Table 'users' already exists
+mysql> DESC users;
++-----------+--------------+------+-----+---------+----------------+
+| Field     | Type         | Null | Key | Default | Extra          |
++-----------+--------------+------+-----+---------+----------------+
+| id        | int          | NO   | PRI | NULL    | auto_increment |
+| full_name | varchar(100) | NO   |     | NULL    |                |
+| email     | varchar(100) | NO   | UNI | NULL    |                |
+| password  | varchar(100) | NO   |     | NULL    |                |
++-----------+--------------+------+-----+---------+----------------+
+4 rows in set (0.01 sec)
+
+mysql> SELECT * FROM users;
++----+-----------+----------------+----------+
+| id | full_name | email          | password |
++----+-----------+----------------+----------+
+|  1 | Test User | test@gmail.com | 12345    |
++----+-----------+----------------+----------+
+1 row in set (0.00 sec)
+
+mysql> SELECT * FROM users;
++----+-----------+----------------+----------+
+| id | full_name | email          | password |
++----+-----------+----------------+----------+
+|  1 | Test User | test@gmail.com | 12345    |
+|  2 | ananya    | a@gmail.com    | 123      |
++----+-----------+----------------+----------+
+2 rows in set (0.00 sec)
+
+mysql> ^C
+mysql> USE expense_tracker;
+Database changed
+mysql> SELECT * FROM expense_records;
++-----------+---------+-------+--------+----------+--------------+------------------+
+| record_id | user_id | title | amount | category | expense_date | description      |
++-----------+---------+-------+--------+----------+--------------+------------------+
+|         1 |       1 | Lunch | 120.50 | Food     | 2026-03-11   | Lunch at canteen |
++-----------+---------+-------+--------+----------+--------------+------------------+
+1 row in set (0.00 sec)
+
+mysql> DESCRIBE expense_records;
++--------------+---------------+------+-----+---------+----------------+
+| Field        | Type          | Null | Key | Default | Extra          |
++--------------+---------------+------+-----+---------+----------------+
+| record_id    | int           | NO   | PRI | NULL    | auto_increment |
+| user_id      | int           | YES  |     | NULL    |                |
+| title        | varchar(100)  | YES  |     | NULL    |                |
+| amount       | decimal(10,2) | YES  |     | NULL    |                |
+| category     | varchar(50)   | YES  |     | NULL    |                |
+| expense_date | date          | YES  |     | NULL    |                |
+| description  | varchar(255)  | YES  |     | NULL    |                |
++--------------+---------------+------+-----+---------+----------------+
+7 rows in set (0.00 sec)
+
+mysql> SELECT * FROM users;
++----+-----------+----------------+----------+
+| id | full_name | email          | password |
++----+-----------+----------------+----------+
+|  1 | Test User | test@gmail.com | 12345    |
+|  2 | ananya    | a@gmail.com    | 123      |
+|  5 | ananya    | ab@gmail.com   | 123      |
++----+-----------+----------------+----------+
+3 rows in set (0.00 sec)
+
+mysql> DELETE FROM expense_records;
+Query OK, 1 row affected (0.01 sec)
+
+mysql>
